@@ -8,7 +8,7 @@ if (btn && menu) {
   });
 }
 
-// Typing animation (Home page only)
+// Typing animation
 const target = document.getElementById('typed');
 if (target) {
   const roles = ['IT Student', 'Web Developer'];
@@ -29,25 +29,16 @@ if (target) {
   }
 }
 
-// Contact form: opens the visitor's email app with the message filled in
-const form = document.getElementById('contact-form');
-if (form) {
-  form.addEventListener('submit', (e) => {
+// Menu and button links: close the menu, then scroll to the section
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const section = document.querySelector(a.getAttribute('href'));
+    if (!section) return;
     e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const msg = form.message.value.trim();
-    const body = encodeURIComponent(`${msg}\n\nFrom: ${name} (${email})`);
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
-  });
-}
-
-// Close mobile menu after tapping a link
-document.querySelectorAll('.nav ul a').forEach((a) => {
-  a.addEventListener('click', () => {
     if (menu) menu.classList.remove('open');
     if (btn) btn.setAttribute('aria-expanded', 'false');
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.pushState(null, '', a.getAttribute('href'));
   });
 });
 
